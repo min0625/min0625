@@ -6,7 +6,7 @@ Obsessed with `Golang` and shipping code.
 
 - 🌍 Website: [min0625.com](https://min0625.com)
 - 📝 Medium: [min0625.medium.com](https://min0625.medium.com/)
-- 💼 Experiences: [cake.me/min0625](https://www.cake.me/min0625)
+- 💼 Experience: [cake.me/min0625](https://www.cake.me/min0625)
 - 💬 Let's connect: [LinkedIn](https://www.linkedin.com/in/min0625/)
 
 ## Tech Stack
