@@ -5,7 +5,7 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
   push:
-    branches: [main, claude/inspiring-rubin-dx25m3]
+    branches: [main]
     paths: [.github/workflows/grs.yml]
 
 permissions:
@@ -68,4 +68,4 @@ jobs:
           git switch --orphan output
           git add profile/*.svg
           git commit -m "Update README cards"
-          git push --dry-run --force origin output
+          git push --force origin output
