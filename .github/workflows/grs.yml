@@ -8,32 +8,59 @@ on:
     branches: [main]
     paths: [.github/workflows/grs.yml]
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  # Runs third-party code, so it only gets a read-only token
+  generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
-      - uses: actions/checkout@v6
-
       - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@v2.1.1
         with:
           card: stats
           options: username=${{ github.repository_owner }}&theme=radical&include_all_commits=false&show_icons=true&hide_rank=false
           path: profile/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: "" # use the version locked by the action instead of the latest from npm
+          fail_on_error: "true" # keep the previous cards instead of publishing an error card
 
       - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
+        uses: stats-organization/github-readme-stats-action@v2.1.1
         with:
           card: top-langs
           options: username=${{ github.repository_owner }}&theme=radical&layout=compact
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: ""
+          fail_on_error: "true"
 
-      # ponytail: main requires PRs, so cards live on an orphan branch that is force-pushed each run
+      - name: Upload cards
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cards
+          path: profile/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Download cards
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: cards
+          path: profile
+
+      # main requires PRs, so cards live on an orphan branch that is force-pushed each run
       - name: Push cards to output branch
         run: |
           git config user.name "github-actions[bot]"
